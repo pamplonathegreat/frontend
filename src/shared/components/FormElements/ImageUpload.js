@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import Button from './Button'; // or your project's Button
-import './ImageUpload.css'; // minimal styles: .image-upload, .image-upload__preview, etc.
+import Button from './Button';
+import './ImageUpload.css';
 
 const ImageUpload = props => {
   const [file, setFile] = useState();
@@ -24,7 +24,7 @@ const ImageUpload = props => {
     filePickerRef.current.click();
   };
 
-  const pickedHandler = (event) => {
+  const pickedHandler = event => {
     let pickedFile;
     let fileIsValid = isValid;
     if (event.target.files && event.target.files.length === 1) {
@@ -36,7 +36,6 @@ const ImageUpload = props => {
       setIsValid(false);
       fileIsValid = false;
     }
-    // notify parent: (id, file, isValid)
     props.onInput(props.id, pickedFile, fileIsValid);
   };
 
